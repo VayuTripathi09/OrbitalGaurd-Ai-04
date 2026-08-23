@@ -17,39 +17,43 @@ export const TimelineScrubber = () => {
   };
 
   return (
-    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 glass-panel !p-2 flex items-center gap-4 z-50 rounded-full shadow-glow-cyan/50 backdrop-blur-xl bg-black/60 border-neonCyan/30">
-      <div className="flex items-center gap-2 px-2">
+    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#090f1d]/95 border border-slate-800 p-2 flex items-center gap-4.5 z-40 rounded-full shadow-md backdrop-blur-xl max-w-[90%] w-[380px]">
+      <div className="flex items-center gap-1.5 px-1">
         <button 
           onClick={handleRewind}
-          className={`p-2 rounded-full transition-all ${playback.speed < 0 ? 'text-neonCyan bg-neonCyan/20' : 'text-slate-400 hover:text-white hover:bg-white/10'}`}
+          className={`p-2 rounded-full transition-all cursor-pointer ${playback.speed < 0 ? 'text-neonCyan bg-slate-800/60' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-850'}`}
+          title="Rewind Simulation (-2x)"
         >
-          <Rewind size={16} />
+          <Rewind size={14} />
         </button>
         <button 
           onClick={handlePlayPause}
-          className="p-3 rounded-full bg-neonCyan text-black hover:scale-110 transition-transform shadow-glow-cyan"
+          className="p-2.5 rounded-full bg-slate-800 border border-slate-700 text-neonCyan hover:bg-slate-750 hover:text-white hover:scale-105 transition-all shadow-sm cursor-pointer"
+          title={playback.isPaused ? "Play Simulation" : "Pause Simulation"}
         >
-          {playback.isPaused ? <Play size={20} fill="currentColor" /> : <Pause size={20} fill="currentColor" />}
+          {playback.isPaused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
         </button>
         <button 
           onClick={handleFastForward}
-          className={`p-2 rounded-full transition-all ${playback.speed > 1 ? 'text-neonCyan bg-neonCyan/20' : 'text-slate-400 hover:text-white hover:bg-white/10'}`}
+          className={`p-2 rounded-full transition-all cursor-pointer ${playback.speed > 1 ? 'text-neonCyan bg-slate-800/60' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-850'}`}
+          title="Fast Forward Simulation (2x)"
         >
-          <FastForward size={16} />
+          <FastForward size={14} />
         </button>
       </div>
-      <div className="w-64 flex flex-col gap-1 pr-4">
-        <div className="flex justify-between text-[10px] font-orbitron text-neonCyan/70">
+      
+      <div className="flex-1 flex flex-col gap-0.5 pr-3">
+        <div className="flex justify-between text-[8px] font-mono font-semibold text-slate-500 uppercase tracking-tight">
           <span>T-MINUS</span>
-          <span className="text-neonCyan font-bold">{playback.isPaused ? 'PAUSED' : `${playback.speed}x SPEED`}</span>
-          <span>LIVE</span>
+          <span className="text-neonCyan font-bold">{playback.isPaused ? 'PAUSED' : `${playback.speed}X STEP`}</span>
+          <span>LIVE FEED</span>
         </div>
         <input 
           type="range" 
           min="-100" 
           max="0" 
           defaultValue="0"
-          className="w-full accent-neonCyan h-1 bg-white/20 rounded-lg appearance-none cursor-pointer"
+          className="w-full accent-neonCyan h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer outline-none"
         />
       </div>
     </div>

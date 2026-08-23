@@ -6,24 +6,25 @@ export interface SpaceWeatherMetrics {
   geomagneticStormProbability: number; // %
   protonFluxStatus: 'normal' | 'moderate' | 'elevated';
   lastUpdated: string;
+  isFallback?: boolean;
 }
 
-const FALLBACK_WEATHER: SpaceWeatherMetrics = {
+const FALLBACK_WEATHER: Omit<SpaceWeatherMetrics, 'lastUpdated' | 'isFallback'> = {
   kpRecent: 2.7,
   status: 'quiet',
   solarWindSpeed: 382.4,
   solarFlux: 142.1,
   geomagneticStormProbability: 12.5,
   protonFluxStatus: 'normal',
-  lastUpdated: new Date().toISOString()
 };
 
 /**
  * Fetches recent planetary K-index from NOAA SWPC.
  * Returns the average of the last few readings, or a default fallback if blocked by CORS/network.
  */
-export async function fetchSpaceWeather(): Promise<SpaceWeatherMetrics> {
-  const kpUrl = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json';
+export async function fetchSpaceWeather(customUrl?: string): Promise<SpaceWeatherMetrics> {
+  const storedUrl = localStorage.getItem('custom_weather_url');
+  const kpUrl = customUrl || storedUrl || 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json';
   
   try {
     const response = await fetch(kpUrl);
@@ -72,7 +73,7 @@ export async function fetchSpaceWeather(): Promise<SpaceWeatherMetrics> {
         const geomagneticStormProbability = Math.min(99, parseFloat((kpRecent * 11).toFixed(1)));
         
         const protonFluxStatus = kpRecent > 6 ? 'elevated' : kpRecent > 4 ? 'moderate' : 'normal';
-
+ 
         return {
           kpRecent,
           status,
@@ -80,14 +81,15 @@ export async function fetchSpaceWeather(): Promise<SpaceWeatherMetrics> {
           solarFlux,
           geomagneticStormProbability,
           protonFluxStatus,
-          lastUpdated: new Date().toISOString()
+          lastUpdated: new Date().toISOString(),
+          isFallback: false
         };
       }
     }
   } catch (error) {
     console.warn('CORS or Network error fetching NOAA Space Weather. Using fallback telemetry values.', error);
   }
-
+ 
   // Inject small fluctuations into the fallback so it feels live if the API is blocked
   const variation = (Math.random() * 1.0 - 0.5);
   const kpRecent = Math.max(0, Math.min(9, parseFloat((FALLBACK_WEATHER.kpRecent + variation).toFixed(1))));
@@ -98,7 +100,7 @@ export async function fetchSpaceWeather(): Promise<SpaceWeatherMetrics> {
   } else if (kpRecent >= 4) {
     status = 'active';
   }
-
+ 
   return {
     ...FALLBACK_WEATHER,
     kpRecent,
@@ -106,6 +108,8 @@ export async function fetchSpaceWeather(): Promise<SpaceWeatherMetrics> {
     solarWindSpeed: parseFloat((FALLBACK_WEATHER.solarWindSpeed + variation * 30).toFixed(1)),
     solarFlux: parseFloat((FALLBACK_WEATHER.solarFlux + variation * 5).toFixed(1)),
     geomagneticStormProbability: Math.max(0, Math.min(100, parseFloat((FALLBACK_WEATHER.geomagneticStormProbability + variation * 10).toFixed(1)))),
-    lastUpdated: new Date().toISOString()
+    protonFluxStatus: 'normal',
+    lastUpdated: new Date().toISOString(),
+    isFallback: true
   };
 }

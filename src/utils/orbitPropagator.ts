@@ -6,6 +6,7 @@ export interface SatelliteRecord {
   line2: string;
   catalogNumber: string;
   group: string;
+  isFallback?: boolean;
 }
 
 export interface PropagatedState {
@@ -20,7 +21,7 @@ export interface PropagatedState {
 }
 
 // High-fidelity fallback TLEs in case CelesTrak is offline or CORS is blocked
-const FALLBACK_TLES: Omit<SatelliteRecord, 'group'>[] = [
+const FALLBACK_TLES: Omit<SatelliteRecord, 'group' | 'isFallback'>[] = [
   {
     name: 'ISS (ZARYA)',
     line1: '1 25544U 98067A   26158.58334491  .00015072  00000-0  27599-3 0  9997',
@@ -76,7 +77,8 @@ export function parseTLE(rawText: string, group: string): SatelliteRecord[] {
         line1,
         line2,
         catalogNumber,
-        group
+        group,
+        isFallback: false
       });
       i += 3;
     } else {
@@ -91,7 +93,7 @@ export function parseTLE(rawText: string, group: string): SatelliteRecord[] {
  * Fetches satellite TLE elements from CelesTrak for a given group (e.g., 'stations', 'starlink', 'gps-ops', 'weather').
  * Falls back to local dataset in case of API failure or CORS blocking.
  */
-export async function fetchTLEs(group: string): Promise<SatelliteRecord[]> {
+export async function fetchTLEs(group: string, customUrlTemplate?: string): Promise<SatelliteRecord[]> {
   // Check in-memory cache first
   const cached = tleCache[group];
   if (cached && Date.now() - cached.timestamp < CACHE_EXPIRY_MS) {
@@ -112,7 +114,12 @@ export async function fetchTLEs(group: string): Promise<SatelliteRecord[]> {
     console.warn('Failed to parse TLE from localStorage cache', e);
   }
 
-  const url = `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`;
+  // Determine request URL based on overrides
+  const storedCustom = localStorage.getItem('custom_tle_url_template');
+  const activeTemplate = customUrlTemplate || storedCustom || '';
+  const url = activeTemplate 
+    ? activeTemplate.replace('{group}', group)
+    : `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`;
   
   try {
     const response = await fetch(url);
@@ -133,13 +140,14 @@ export async function fetchTLEs(group: string): Promise<SatelliteRecord[]> {
       return parsed;
     }
   } catch (error) {
-    console.error(`Failed to fetch TLEs for group "${group}" from CelesTrak. Falling back to local data.`, error);
+    console.error(`Failed to fetch TLEs for group "${group}" from source. Falling back to local data.`, error);
   }
 
   // Return fallback data mapped to the requested group
   return FALLBACK_TLES.map(sat => ({
     ...sat,
-    group
+    group,
+    isFallback: true
   }));
 }
 

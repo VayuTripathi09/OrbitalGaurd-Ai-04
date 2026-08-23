@@ -5,8 +5,8 @@ interface PropulsionSystem {
   id: string;
   name: string;
   category: 'chemical' | 'electric' | 'nuclear' | 'theoretical';
-  isp: string; // Specific Impulse
-  thrust: string; // Thrust (N)
+  isp: string; 
+  thrust: string; 
   thrustToWeight: string;
   energySource: string;
   fuel: string;
@@ -27,7 +27,7 @@ const PROPULSION_DATA: PropulsionSystem[] = [
     energySource: 'Chemical combustion',
     fuel: 'Liquid Hydrogen + Liquid Oxygen',
     status: 'Operational (SLS, Ariane 5)',
-    equations: ['F = \\dot{m} v_e + (p_e - p_a) A_e', 'I_{sp} = \\frac{v_e}{g_0}'],
+    equations: ['F = ṁ v_e + (p_e - p_a) A_e', 'I_sp = v_e / g_0'],
     description: 'High-thrust liquid rocket engines utilizing the high chemical energy density of hydrogen combustion. Excellent for planetary liftoff, but limited in specific impulse due to thermodynamic combustion constraints.',
     citations: [
       'NASA SP-8120 - Liquid Rocket Engine Turbopump Rotating Groups',
@@ -44,7 +44,7 @@ const PROPULSION_DATA: PropulsionSystem[] = [
     energySource: 'Solar / Nuclear Electrical',
     fuel: 'Xenon / Krypton gas',
     status: 'Operational / Near-Term Deep Space (Gateway)',
-    equations: ['F = \\dot{m} v_e = \\sqrt{\\frac{2 M_i P_e I_b}{q_e}}', 'v_e = \\sqrt{\\frac{2 q_e V_a}{M_i}}'],
+    equations: ['F = ṁ v_e = √[(2 M_i P_e I_b) / q_e]', 'v_e = √[(2 q_e V_a) / M_i]'],
     description: 'Electrostatic propulsion system where propellant ions are accelerated through a magnetic cylinder by an electric field. Extremely high specific impulse, allowing satellites to run missions for years on minimal fuel, but very low instantaneous thrust.',
     citations: [
       'NASA/TM—2021-218751 - Development of the HERMeS Hall Effect Thruster',
@@ -61,7 +61,7 @@ const PROPULSION_DATA: PropulsionSystem[] = [
     energySource: 'Fission reactor thermal exchange',
     fuel: 'Liquid Hydrogen + Uranium Fission Core',
     status: 'Active Development (DARPA DRACO Initiative)',
-    equations: ['v_e = \\sqrt{\\frac{2 R_u T_c}{\\bar{M}}}', 'I_{sp} \\propto \\sqrt{\\frac{T_c}{M}}'],
+    equations: ['v_e = √[(2 R_u T_c) / M̄]', 'I_sp ∝ √[T_c / M]'],
     description: 'Propulsion system using a nuclear fission reactor to heat liquid hydrogen to extreme temperatures, expanding it out of a nozzle. Offers double the efficiency of chemical rockets with comparable high thrust, serving as the baseline for crewed Mars missions.',
     citations: [
       'DARPA-SN-22-04 - Demonstration Rocket for Agile Cislunar Operations (DRACO)',
@@ -78,7 +78,7 @@ const PROPULSION_DATA: PropulsionSystem[] = [
     energySource: 'Negative Energy Density / Exotic Matter',
     fuel: 'None (Requires negative mass energy)',
     status: 'Theoretical / Under Research',
-    equations: ['ds^2 = -c^2 dt^2 + [dx - v_s(t) f(r_s) dt]^2 + dy^2 + dz^2', 'E \\approx -\\frac{v^2 c^2 R^2}{G}'],
+    equations: ['ds² = -c² dt² + [dx - v_s(t) f(r_s) dt]² + dy² + dz²', 'E ≈ - [v² c² R²] / G'],
     description: 'A mathematical solution to the Einstein field equations that compresses space-time in front of a spacecraft while expanding it behind, allowing effective superluminal speed without local velocity limits. Violates standard energy conditions.',
     citations: [
       'Alcubierre, M. (1994). "The warp drive: hyper-fast travel within general relativity."',
@@ -88,25 +88,18 @@ const PROPULSION_DATA: PropulsionSystem[] = [
 ];
 
 export const PropulsionResearch = () => {
-  const [selectedSystem, setSelectedSystem] = useState<PropulsionSystem>(PROPULSION_DATA[3]); // Default to Warp Drive
+  const [selectedSystem, setSelectedSystem] = useState<PropulsionSystem>(PROPULSION_DATA[3]); 
   
   // Warp Field Sandbox variables
-  const [warpSpeed, setWarpSpeed] = useState(1.5); // Warp factor (c multiplier)
-  const [bubbleRadius, setBubbleRadius] = useState(25); // Bubble radius in meters
-  const [fieldEfficiency, setFieldEfficiency] = useState(85); // Efficiency percentage
+  const [warpSpeed, setWarpSpeed] = useState(1.5); 
+  const [bubbleRadius, setBubbleRadius] = useState(25); 
+  const [fieldEfficiency, setFieldEfficiency] = useState(85); 
   
-  // Physics Calculation outputs based on inputs
   const calculatedMetrics = useMemo(() => {
-    // Standard estimation of negative mass required for Alcubierre metric
-    // Actual formula shows Jupiter mass levels, which is: M = - (c^2 * v^2 * R^2) / G
-    // Let's approximate a scaling curve for educational visualization:
     const velocityFactor = Math.pow(warpSpeed, 2);
     const radiusFactor = Math.pow(bubbleRadius, 2);
-    
-    // In kilograms or equivalent Jupiter masses (M_jup = 1.9e27 kg)
-    // Scaled to show realistic barriers of metric engineering:
     const jupiterMassesNeeded = (velocityFactor * radiusFactor * 0.005) / (fieldEfficiency / 100);
-    const energyRequirementJoules = jupiterMassesNeeded * 1.898e27 * Math.pow(3e8, 2); // E=mc^2
+    const energyRequirementJoules = jupiterMassesNeeded * 1.898e27 * Math.pow(3e8, 2); 
     const spacetimeDistortionStress = (velocityFactor * (fieldEfficiency / 100) * 12).toFixed(1);
 
     return {
@@ -123,59 +116,59 @@ export const PropulsionResearch = () => {
   };
 
   return (
-    <div className="h-full w-full p-2 flex flex-col gap-6 overflow-y-auto scrollbar-thin">
+    <div className="h-full w-full p-2 flex flex-col gap-5 overflow-y-auto scrollbar-thin select-none">
       
       {/* Page Header */}
-      <div className="flex justify-between items-end border-b border-neonCyan/30 pb-4 shrink-0">
+      <div className="flex justify-between items-end border-b border-slate-800/60 pb-3.5 shrink-0">
         <div>
-          <h1 className="text-3xl font-orbitron text-white tracking-widest drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">
-            ADVANCED PROPULSION & METRIC INTELLIGENCE
+          <h1 className="text-xl font-orbitron font-bold text-slate-100">
+            Advanced Propulsion Systems
           </h1>
-          <p className="text-neonCyan/70 font-mono text-sm">COMPARING CHEMICAL, ION, NUCLEAR, AND THEORETICAL FIELD MODELS</p>
+          <p className="text-slate-400 font-mono text-[10px]">COMPARING CHEMICAL, ELECTROSTATIC, NUCLEAR, AND METRIC PROPULSION MODELS</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-20">
         
-        {/* Left Column: Systems Directory (4 cols) */}
+        {/* Left Column: Systems Directory */}
         <div className="lg:col-span-4 flex flex-col gap-4">
-          <div className="glass-panel">
-            <h2 className="text-xs font-orbitron text-slate-400 mb-4 flex items-center gap-2">
+          <div className="glass-panel border border-slate-800">
+            <h2 className="text-xs font-orbitron font-semibold text-slate-200 mb-3.5 flex items-center gap-1.5 border-b border-slate-850 pb-2">
               <Compass size={14} className="text-neonCyan" />
-              Propulsion Systems Directory
+              Systems Directory
             </h2>
             
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               {PROPULSION_DATA.map(sys => (
                 <button
                   key={sys.id}
                   onClick={() => setSelectedSystem(sys)}
-                  className={`w-full text-left p-3 rounded border transition-all flex flex-col gap-1 cursor-pointer ${
+                  className={`w-full text-left p-3 rounded-md border transition-all cursor-pointer flex flex-col gap-1 ${
                     selectedSystem.id === sys.id 
-                      ? 'border-neonCyan bg-neonCyan/10 shadow-glow-cyan' 
-                      : 'border-white/10 bg-black/20 hover:bg-white/5 hover:border-white/20'
+                      ? 'border-slate-700 bg-slate-800/40' 
+                      : 'border-slate-850 bg-slate-900/10 hover:bg-slate-850/45 hover:border-slate-800'
                   }`}
                 >
-                  <span className="font-orbitron text-sm font-semibold text-white">{sys.name}</span>
-                  <div className="flex justify-between w-full text-[10px] font-mono uppercase text-slate-400 mt-1">
-                    <span>Class: {sys.category}</span>
-                    <span className="text-neonCyan">Isp: {sys.isp.split(' ')[0]}</span>
+                  <span className="font-orbitron text-xs font-bold text-slate-200">{sys.name}</span>
+                  <div className="flex justify-between w-full text-[9px] font-mono uppercase text-slate-500 mt-1 leading-none">
+                    <span>Class: <span className="text-slate-350">{sys.category}</span></span>
+                    <span>Isp: <span className="text-neonCyan font-semibold">{sys.isp.split(' ')[0]}</span></span>
                   </div>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Core Citations */}
-          <div className="glass-panel">
-            <h2 className="text-xs font-orbitron text-slate-400 mb-3 flex items-center gap-2">
-              <FileText size={14} className="text-neonCyan" />
-              Aerospace Literature & Studies
+          {/* Citations */}
+          <div className="glass-panel border border-slate-800 select-text">
+            <h2 className="text-xs font-orbitron font-semibold text-slate-200 mb-3.5 flex items-center gap-1.5 border-b border-slate-850 pb-2">
+              <FileText size={14} className="text-slate-450" />
+              Reference Materials
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {selectedSystem.citations.map((cite, index) => (
-                <div key={index} className="flex gap-2 text-xs font-mono text-slate-400 border-l border-neonCyan/30 pl-3 py-1 bg-black/10">
-                  <span className="text-[10px] text-neonCyan">[{index + 1}]</span>
+                <div key={index} className="flex gap-2 text-[10px] font-mono text-slate-500 border-l border-slate-800 pl-2.5 py-0.5">
+                  <span className="text-[9px] text-neonCyan font-bold">[{index + 1}]</span>
                   <span>{cite}</span>
                 </div>
               ))}
@@ -183,53 +176,53 @@ export const PropulsionResearch = () => {
           </div>
         </div>
 
-        {/* Right Column: Dynamic Data Details & Sandbox (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-6">
+        {/* Right Column: Dynamic Data Details & Sandbox */}
+        <div className="lg:col-span-8 flex flex-col gap-5">
           
           {/* Detailed System Specifications */}
-          <div className="glass-panel">
-            <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
-              <h2 className="text-lg font-orbitron text-white tracking-wider font-bold">
-                {selectedSystem.name}
+          <div className="glass-panel border border-slate-800">
+            <div className="flex justify-between items-center border-b border-slate-850 pb-2.5 mb-3.5">
+              <h2 className="text-sm font-orbitron font-bold text-slate-100">
+                {selectedSystem.name} Specifications
               </h2>
-              <span className="text-[10px] font-orbitron bg-neonCyan/20 text-neonCyan px-2 py-0.5 rounded border border-neonCyan/30">
-                {selectedSystem.category.toUpperCase()} PROPULSION
+              <span className="text-[9px] font-mono font-bold bg-slate-800 border border-slate-700 text-slate-300 px-2 py-0.5 rounded uppercase">
+                {selectedSystem.category}
               </span>
             </div>
 
-            <p className="text-sm text-slate-300 leading-relaxed mb-6 font-sans">
+            <p className="text-xs text-slate-405 leading-relaxed mb-4 font-sans select-text">
               {selectedSystem.description}
             </p>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div className="bg-black/30 border border-white/5 p-3 rounded">
-                <span className="text-[10px] text-slate-500 font-orbitron">SPECIFIC IMPULSE</span>
-                <div className="text-sm font-semibold text-neonCyan font-mono mt-1">{selectedSystem.isp}</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 select-text">
+              <div className="bg-slate-950/20 border border-slate-850 p-2.5 rounded-md">
+                <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Specific Impulse</span>
+                <div className="text-xs font-bold text-neonCyan font-mono mt-0.5">{selectedSystem.isp}</div>
               </div>
-              <div className="bg-black/30 border border-white/5 p-3 rounded">
-                <span className="text-[10px] text-slate-500 font-orbitron">THRUST LEVEL</span>
-                <div className="text-sm font-semibold text-neonAmber font-mono mt-1">{selectedSystem.thrust}</div>
+              <div className="bg-slate-950/20 border border-slate-850 p-2.5 rounded-md">
+                <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Thrust Level</span>
+                <div className="text-xs font-bold text-neonAmber font-mono mt-0.5">{selectedSystem.thrust}</div>
               </div>
-              <div className="bg-black/30 border border-white/5 p-3 rounded">
-                <span className="text-[10px] text-slate-500 font-orbitron">THRUST-TO-WEIGHT</span>
-                <div className="text-sm font-semibold text-white font-mono mt-1">{selectedSystem.thrustToWeight}</div>
+              <div className="bg-slate-950/20 border border-slate-850 p-2.5 rounded-md">
+                <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Thrust-to-Weight</span>
+                <div className="text-xs font-bold text-slate-200 font-mono mt-0.5">{selectedSystem.thrustToWeight}</div>
               </div>
-              <div className="bg-black/30 border border-white/5 p-3 rounded">
-                <span className="text-[10px] text-slate-500 font-orbitron">PRIMARY FUEL</span>
-                <div className="text-sm font-semibold text-slate-300 font-mono mt-1 truncate">{selectedSystem.fuel}</div>
+              <div className="bg-slate-950/20 border border-slate-850 p-2.5 rounded-md">
+                <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Propellant Fuel</span>
+                <div className="text-xs font-bold text-slate-350 font-mono mt-0.5 truncate" title={selectedSystem.fuel}>{selectedSystem.fuel}</div>
               </div>
             </div>
 
             {/* Physics Formulation */}
-            <div className="bg-black/40 border border-white/10 p-4 rounded-lg">
-              <h3 className="text-xs font-orbitron text-slate-400 mb-2 flex items-center gap-1">
-                <Zap size={13} className="text-neonCyan" />
-                Governing Physical Equations
+            <div className="bg-slate-950/25 border border-slate-850 p-3.5 rounded-md select-text">
+              <h3 className="text-[10px] font-orbitron font-semibold text-slate-400 mb-2 flex items-center gap-1">
+                <Zap size={11} className="text-neonCyan animate-pulse" />
+                Mathematical Formulation
               </h3>
-              <div className="flex flex-col gap-2 font-mono text-xs text-neonCyan bg-black/60 p-3 rounded border border-neonCyan/15">
+              <div className="flex flex-col gap-2 font-mono text-[10px] text-neonCyan bg-slate-900/60 p-2.5 rounded border border-slate-850">
                 {selectedSystem.equations.map((eq, i) => (
                   <div key={i} className="flex gap-2">
-                    <span className="text-slate-500">[{i+1}]</span>
+                    <span className="text-slate-600">[{i+1}]</span>
                     <span>{eq}</span>
                   </div>
                 ))}
@@ -237,93 +230,93 @@ export const PropulsionResearch = () => {
             </div>
           </div>
 
-          {/* Interactive Theoretical Field Sandbox (Only for theoretical warp drive class) */}
+          {/* Interactive Theoretical Field Sandbox */}
           {selectedSystem.category === 'theoretical' && (
-            <div className="glass-panel border-neonCyan/30 shadow-glow-cyan">
-              <div className="flex justify-between items-center border-b border-neonCyan/30 pb-3 mb-6">
-                <h2 className="text-sm font-orbitron text-white flex items-center gap-2">
-                  <Sliders size={16} className="text-neonCyan" />
-                  Alcubierre Metric Warp Sandbox
+            <div className="glass-panel border border-slate-800">
+              <div className="flex justify-between items-center border-b border-slate-850 pb-2.5 mb-4">
+                <h2 className="text-xs font-orbitron font-bold text-slate-200 flex items-center gap-1.5">
+                  <Sliders size={14} className="text-neonCyan" />
+                  Alcubierre Metric Warp Field Calculator
                 </h2>
                 <button 
                   onClick={resetSandbox} 
-                  className="text-[10px] font-orbitron border border-white/20 hover:border-white/40 text-slate-400 hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1"
+                  className="text-[9px] font-orbitron border border-slate-800 hover:border-slate-700 text-slate-450 hover:text-white px-2 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1"
                 >
                   <RotateCcw size={10} />
-                  RESET FIELD
+                  Reset Calculations
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 select-text">
                 {/* Sliders Input */}
-                <div className="md:col-span-6 flex flex-col gap-5">
-                  <div>
-                    <div className="flex justify-between text-xs font-mono text-slate-300 mb-2">
-                      <span>Effective Warp Velocity (v)</span>
-                      <span className="text-neonCyan font-bold">{warpSpeed}c</span>
+                <div className="md:col-span-6 flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex justify-between text-[10px] font-mono text-slate-350 leading-none">
+                      <span>Effective Bubble Velocity (v)</span>
+                      <span className="text-neonCyan font-bold">{warpSpeed} c</span>
                     </div>
                     <input 
                       type="range" min="0.1" max="10.0" step="0.1" value={warpSpeed}
                       onChange={(e) => setWarpSpeed(Number(e.target.value))}
-                      className="w-full accent-neonCyan"
+                      className="w-full accent-neonCyan h-1 cursor-pointer bg-slate-850 rounded"
                     />
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs font-mono text-slate-300 mb-2">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex justify-between text-[10px] font-mono text-slate-350 leading-none">
                       <span>Warp Bubble Radius (R)</span>
                       <span className="text-neonAmber font-bold">{bubbleRadius} m</span>
                     </div>
                     <input 
                       type="range" min="5" max="100" step="1" value={bubbleRadius}
                       onChange={(e) => setBubbleRadius(Number(e.target.value))}
-                      className="w-full accent-neonAmber"
+                      className="w-full accent-neonAmber h-1 cursor-pointer bg-slate-850 rounded"
                     />
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs font-mono text-slate-300 mb-2">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex justify-between text-[10px] font-mono text-slate-350 leading-none">
                       <span>Field Geometry Efficiency (η)</span>
-                      <span className="text-green-400 font-bold">{fieldEfficiency}%</span>
+                      <span className="text-emerald-450 font-bold">{fieldEfficiency}%</span>
                     </div>
                     <input 
                       type="range" min="20" max="100" step="5" value={fieldEfficiency}
                       onChange={(e) => setFieldEfficiency(Number(e.target.value))}
-                      className="w-full accent-green-400"
+                      className="w-full accent-emerald-500 h-1 cursor-pointer bg-slate-850 rounded"
                     />
                   </div>
                 </div>
 
                 {/* Physics Calculator Output */}
-                <div className="md:col-span-6 bg-black/40 border border-white/10 p-4 rounded flex flex-col gap-4 justify-center">
-                  <div className="border-b border-white/5 pb-2">
-                    <span className="text-[10px] text-slate-500 font-orbitron uppercase">Calculated Negative Mass Required</span>
-                    <div className="text-lg font-bold text-neonRed font-mono mt-1">
-                      -{calculatedMetrics.negativeMass} <span className="text-xs text-slate-400 font-sans">M<sub>jupiter</sub></span>
+                <div className="md:col-span-6 bg-slate-950/20 border border-slate-850 p-4 rounded-md flex flex-col gap-3 justify-center select-text font-mono text-[10px]">
+                  <div className="border-b border-slate-850 pb-2">
+                    <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Required Negative Mass</span>
+                    <div className="text-sm font-bold text-rose-450 mt-0.5">
+                      -{calculatedMetrics.negativeMass} <span className="text-[9px] text-slate-500 font-sans">M<sub>jupiter</sub></span>
                     </div>
                   </div>
 
-                  <div className="border-b border-white/5 pb-2">
-                    <span className="text-[10px] text-slate-500 font-orbitron uppercase">Equivalent Field Energy Density</span>
-                    <div className="text-sm font-semibold text-white font-mono mt-1">
-                      {calculatedMetrics.energyJoules} <span className="text-[10px] text-slate-400 font-sans">Joules</span>
+                  <div className="border-b border-slate-850 pb-2">
+                    <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Equivalent Field Energy</span>
+                    <div className="text-xs font-semibold text-slate-200 mt-0.5">
+                      {calculatedMetrics.energyJoules} <span className="text-[9px] text-slate-500 font-sans">Joules</span>
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-slate-500 font-orbitron uppercase">Spacetime Shear Boundary Stress</span>
-                    <div className="text-sm font-semibold text-neonCyan font-mono mt-1">
-                      {calculatedMetrics.stress} <span className="text-[10px] text-slate-400 font-sans">Giga-Newtons/m²</span>
+                    <span className="text-[8.5px] text-slate-500 font-orbitron uppercase">Spacetime Shear stress</span>
+                    <div className="text-xs font-semibold text-neonCyan mt-0.5">
+                      {calculatedMetrics.stress} <span className="text-[9px] text-slate-500 font-sans">GN/m²</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Warning Alert */}
-              <div className="mt-6 flex items-start gap-3 bg-neonRed/10 border border-neonRed/30 p-3 rounded text-xs text-slate-300 leading-relaxed font-sans">
-                <AlertOctagon size={16} className="text-neonRed shrink-0 mt-0.5 animate-pulse" />
+              <div className="mt-5 flex items-start gap-3 bg-rose-950/15 border border-rose-900/40 p-3 rounded-md text-[10px] text-slate-400 leading-relaxed font-sans select-text">
+                <AlertOctagon size={14} className="text-rose-500 shrink-0 mt-0.5 animate-pulse" />
                 <div>
-                  <strong className="text-white">Relativistic Mass Constraint:</strong> Generating warp bubble velocity of <span className="text-neonRed font-bold font-mono">{warpSpeed}c</span> requires active negative energy equal to <span className="text-neonRed font-bold font-mono">-{calculatedMetrics.negativeMass}</span> times the mass of Jupiter. Under standard quantum conditions, this exceeds the total energy yield of the observable universe.
+                  <strong className="text-slate-200 font-semibold">Relativistic Boundary Constraint:</strong> Structuring a warp bubble metric of <span className="text-rose-400 font-bold font-mono">{warpSpeed}c</span> requires active negative energy density equivalent to <span className="text-rose-400 font-bold font-mono">-{calculatedMetrics.negativeMass}</span> times the mass of Jupiter. Under standard quantum conditions, this exceeds the total energy yield of the observable universe.
                 </div>
               </div>
             </div>

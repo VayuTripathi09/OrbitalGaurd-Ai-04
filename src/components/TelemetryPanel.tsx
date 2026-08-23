@@ -12,33 +12,49 @@ export const TelemetryPanel = () => {
 
   return (
     <div className="glass-panel h-full flex flex-col">
-      <h2 className="text-neonCyan flex items-center gap-2 border-b border-white/10 pb-2">
-        <Activity size={20} />
-        Live Telemetry
+      <h2 className="text-slate-100 flex items-center gap-2 border-b border-slate-800/60 pb-2 shrink-0">
+        <Activity size={16} className="text-neonCyan animate-pulse" />
+        <span className="font-orbitron font-semibold text-xs tracking-wide uppercase">Active Satellite Telemetry</span>
       </h2>
       
-      <div className="flex-1 overflow-y-auto mt-4 pr-2 space-y-2 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto mt-3 pr-1 space-y-2.5 scrollbar-thin">
         {satellites.map(sat => (
-          <div key={sat.id} className="bg-black/20 border border-white/5 p-3 rounded flex justify-between items-center transition-all hover:bg-neonCyan/5 hover:border-neonCyan/30 hover:translate-x-1">
-            <div className="flex flex-col gap-1">
-              <span className="font-orbitron font-semibold text-sm flex items-center gap-2">
-                <Satellite size={14} className="text-slate-400" />
+          <div 
+            key={sat.id} 
+            className="bg-slate-900/35 border border-slate-850 p-2.5 rounded flex justify-between items-center transition-all duration-150 hover:bg-slate-800/40 hover:border-slate-750"
+          >
+            <div className="flex flex-col gap-0.5">
+              <span className="font-orbitron font-semibold text-xs text-slate-200 flex items-center gap-1.5">
+                <Satellite size={12} className="text-slate-500" />
                 {sat.name}
               </span>
-              <span className="text-xs font-mono text-slate-400">
-                ALT: {sat.altitude.toFixed(1)} km | VEL: {sat.velocity.toFixed(3)} km/s
+              <span className="text-[10px] font-mono text-slate-500">
+                ALT: <span className="text-slate-350">{sat.altitude.toFixed(1)} km</span> | VEL: <span className="text-slate-350">{sat.velocity.toFixed(3)} km/s</span>
               </span>
             </div>
-            <div 
-              className={`w-2.5 h-2.5 rounded-full ${
-                sat.status === 'ok' ? 'bg-neonCyan shadow-glow-cyan' :
-                sat.status === 'warn' ? 'bg-neonAmber shadow-glow-amber' :
-                'bg-neonRed shadow-glow-red'
-              }`} 
-              title={`Status: ${sat.status}`}
-            />
+            
+            {/* Flat Status Indicators */}
+            <div className="flex items-center gap-2">
+              <span className="text-[8px] font-mono text-slate-500 bg-slate-900 border border-slate-850 px-1 py-0.5 rounded">
+                ID:{sat.id}
+              </span>
+              <div 
+                className={`w-2 h-2 rounded-full ${
+                  sat.status === 'ok' ? 'bg-emerald-500' :
+                  sat.status === 'warn' ? 'bg-amber-500 animate-pulse' :
+                  'bg-rose-500 animate-pulse'
+                }`} 
+                title={`Status: ${sat.status}`}
+              />
+            </div>
           </div>
         ))}
+
+        {satellites.length === 0 && (
+          <div className="text-center py-8 text-xs font-mono text-slate-500">
+            No active objects tracked in current sector.
+          </div>
+        )}
       </div>
     </div>
   );
