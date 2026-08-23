@@ -1,4 +1,4 @@
-# 🛰️ OrbitalGuard AI
+#  OrbitalGuard AI
 
 ![OrbitalGuard Banner](public/assets/banner.png)
 
@@ -6,12 +6,12 @@
 
 ---
 
-## 🌌 Project Overview
+## Project Overview
 **OrbitalGuard AI** is a state-of-the-art, high-fidelity 3D orbital simulation and space situational awareness (SSA) intelligence engine. The application visualizes and tracks satellites and space debris in real-time using standard Keplerian elements and SGP4 orbital propagation models. By combining interactive 3D rendering with live environmental telemetry (such as NOAA space weather data and CelesTrak orbital streams), OrbitalGuard AI offers flight dynamics and debris monitoring dashboards designed for mission planning and threat mitigations.
 
 ---
 
-## ⚠️ Problem Statement
+##  Problem Statement
 Space debris is one of the most critical challenges facing the future of spaceflight and orbital operations. With over **100 million pieces of anthropogenic debris** orbiting Earth, the risk of catastrophic hypervelocity collisions (the Kessler Syndrome) is growing exponentially. 
 
 Operators need tools that can:
@@ -24,7 +24,7 @@ OrbitalGuard AI addresses these needs through an integrated, client-side visual 
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 *   **Interactive 3D Globe Visualizer**: High-performance rendering of the Earth with day/night cycles, atmospheric glow, starfields, and real-time orbit overlays using Three.js and `@react-three/fiber`.
 *   **Keplerian SGP4 Propagation**: Live mathematical propagation of satellite locations based on real, live-fetched Two-Line Element (TLE) datasets.
@@ -36,7 +36,7 @@ OrbitalGuard AI addresses these needs through an integrated, client-side visual 
 
 ---
 
-## 🤖 AI/ML & Decision Intelligence
+## AI/ML & Decision Intelligence
 The integrated **AI Copilot** acts as a decision support system for orbital operations:
 1.  **Threat Prioritization**: Filters and prioritizes conjunction events based on risk indexes, calculating collision probability from relative velocities and position vectors.
 2.  **Maneuver Verification**: When an operator clicks "Simulate Maneuver", the AI engine calculates the delta-V required to clear the debris cloud and models the post-burn orbit using SGP4, reducing collision probability to 0%.
@@ -44,7 +44,7 @@ The integrated **AI Copilot** acts as a decision support system for orbital oper
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 *   **Core Architecture**: React 19 SPA (Single Page Application) + TypeScript
 *   **3D Engine & Graphics**: Three.js, React Three Fiber (`@react-three/fiber`), React Three Drei (`@react-three/drei`)
 *   **Mathematical Physics**: `satellite.js` (JavaScript implementation of SGP4/SDP4 propagation models)
@@ -56,7 +56,7 @@ The integrated **AI Copilot** acts as a decision support system for orbital oper
 
 ---
 
-## 📐 Project Architecture
+## Project Architecture
 OrbitalGuard AI is structured as a client-side serverless intelligence application, minimizing latency by performing mathematical calculations directly in the user's browser.
 
 ```mermaid
@@ -73,7 +73,7 @@ graph TD
 
 ---
 
-## 💻 Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 Make sure you have [Node.js](https://nodejs.org/) (v18 or higher recommended) and npm installed.
@@ -109,7 +109,7 @@ Make sure you have [Node.js](https://nodejs.org/) (v18 or higher recommended) an
 
 ---
 
-## ⚙️ Environment Variables & CORS Configuration
+##  Environment Variables & CORS Configuration
 OrbitalGuard AI fetches live data directly from federal agencies (CelesTrak & NOAA). Because browser security policies (CORS) restrict client-side cross-origin requests, the application includes a flexible configuration panel under **Data Streams** to resolve blocks without requiring a backend:
 
 1.  **CORS Browser Extension (Recommended for Local Dev)**:
@@ -123,7 +123,7 @@ If the external APIs are unreachable or blocked, the system automatically falls 
 
 ---
 
-## 🛰️ Debris Tracking & Collision-Risk Predictor Workflow
+##  Debris Tracking & Collision-Risk Predictor Workflow
 
 ### 1. Detection and Feed Synchronization
 - The system requests the selected TLE catalog from CelesTrak (or local cache).
@@ -144,7 +144,7 @@ If the external APIs are unreachable or blocked, the system automatically falls 
 
 ---
 
-## 🔮 Future Improvements
+##  Future Improvements
 *   **GPU-Accelerated Propagation**: Migrate SGP4 math from CPU thread to GPU shaders or WebAssembly to support rendering 50,000+ objects simultaneously at 60fps.
 *   **Predictive ML Conjunction Models**: Implement TensorFlow.js models trained on historical conjunction data to predict orbital paths based on solar flare events.
 *   **TLE Import/Export CLI**: Support custom TLE file uploads directly from space agencies or text files.
